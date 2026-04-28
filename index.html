@@ -435,15 +435,133 @@ footer a { color: var(--accent2); text-decoration: none; }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* PLAN TIERS */
+.plan-tiers {
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.plan-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+.plan-row:last-child { border-bottom: none; }
+.plan-row--highlight { background: rgba(124,58,237,0.1); border-left: 3px solid var(--accent2); }
+.popular-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.plan-name { font-weight: 600; color: var(--text); white-space: nowrap; }
+.plan-spec { color: var(--muted); }
+.plan-price { color: var(--green); font-weight: 600; white-space: nowrap; }
+
 /* CATEGORY FILTER */
 .product-card[data-cat] { display: flex; flex-direction: column; }
 .card-features { flex: 1; }
 
-@media (max-width: 640px) {
-  .proof-divider { display: none; }
-  .product-grid { grid-template-columns: 1fr; }
-  .discount-card { flex-direction: column; text-align: center; }
-  .hero h1 { font-size: 2.2rem; }
+/* =====================
+   MOBILE-FIRST RESPONSIVE
+   ===================== */
+
+/* Base = mobile (≤480px) */
+nav { padding: 0 16px; }
+.nav-badge { font-size: 0.72rem; padding: 4px 10px; }
+
+.hero { padding: 64px 16px 48px; }
+.hero h1 { font-size: 2rem; letter-spacing: -1px; }
+.hero-sub { font-size: 1rem; }
+
+.proof-bar { gap: 16px; padding: 0 16px 56px; }
+.proof-divider { display: none; }
+.proof-number { font-size: 1.6rem; }
+
+.discount-banner { padding: 0 16px; margin-bottom: 56px; }
+.discount-card { flex-direction: column; text-align: center; gap: 16px; padding: 20px; }
+.discount-badge { font-size: 1.4rem; padding: 8px 20px; }
+
+.filter-section { padding: 0 16px 36px; }
+.filter-tabs { padding: 4px; gap: 4px; }
+.tab-btn { padding: 7px 14px; font-size: 0.82rem; }
+
+.products-section { padding: 0 16px 56px; }
+.section-title { font-size: 1.3rem; }
+.product-grid { grid-template-columns: 1fr; gap: 16px; }
+
+.plan-row { grid-template-columns: 80px 1fr; gap: 4px; }
+.plan-price { display: none; }
+
+.card-name { font-size: 1.05rem; }
+.card-tagline { font-size: 0.84rem; }
+.card-features li { font-size: 0.82rem; }
+
+.how-section { padding: 56px 16px; }
+.how-section h2 { font-size: 1.6rem; }
+.how-steps { grid-template-columns: 1fr; gap: 16px; }
+.step-num { font-size: 2.4rem; }
+
+.why-section { padding: 56px 16px; }
+.why-inner h2 { font-size: 1.6rem; }
+.why-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+.why-item { padding: 18px 14px; }
+.why-emoji { font-size: 1.4rem; }
+.why-title { font-size: 0.9rem; }
+.why-desc { font-size: 0.78rem; }
+
+.author-section { padding: 56px 16px; }
+.author-card { padding: 28px 20px; }
+
+.faq-section { padding: 56px 16px; }
+.faq-section h2 { font-size: 1.6rem; }
+.faq-q { font-size: 0.9rem; padding: 16px 18px; }
+
+.bottom-cta { padding: 56px 16px 72px; }
+.bottom-cta h2 { font-size: 1.8rem; }
+.cta-primary { padding: 14px 28px; font-size: 0.95rem; width: 100%; justify-content: center; }
+
+/* Small tablet (≥480px) */
+@media (min-width: 480px) {
+  .hero h1 { font-size: 2.4rem; }
+  .plan-price { display: block; }
+  .plan-row { grid-template-columns: 90px 1fr auto; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .cta-primary { width: auto; }
+}
+
+/* Tablet (≥640px) */
+@media (min-width: 640px) {
+  .hero { padding: 80px 24px 64px; }
+  .hero h1 { font-size: 3rem; }
+  .hero-sub { font-size: 1.1rem; }
+  .proof-divider { display: block; }
+  .proof-bar { gap: 32px; padding: 0 24px 72px; }
+  .discount-card { flex-direction: row; text-align: left; padding: 28px 32px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .how-steps { grid-template-columns: repeat(3, 1fr); }
+  .why-grid { grid-template-columns: repeat(3, 1fr); }
+  .filter-tabs { border-radius: 100px; }
+}
+
+/* Desktop (≥1024px) */
+@media (min-width: 1024px) {
+  .hero h1 { font-size: 4.2rem; letter-spacing: -1.5px; }
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .why-grid { grid-template-columns: repeat(3, 1fr); }
+  .bottom-cta h2 { font-size: 2.4rem; }
 }
 </style>
 </head>
@@ -524,20 +642,25 @@ footer a { color: var(--accent2); text-decoration: none; }
     <div class="product-card" data-cat="hosting" style="animation-delay:0.05s">
       <div class="card-top">
         <div class="card-icon">🌐</div>
-        <div class="card-commission">Earn up to $60/referral</div>
       </div>
       <div class="card-name">Web Hosting</div>
       <div class="card-tagline">Secure, speedy, and reliable. Ideal for personal, business, and eCommerce sites.</div>
+      <div class="plan-tiers">
+        <div class="plan-row"><span class="plan-name">Premium</span><span class="plan-spec">1 website · 100 GB NVMe · ~25K visits/mo</span><span class="plan-price">from $2.99/mo</span></div>
+        <div class="plan-row"><span class="plan-name">Business</span><span class="plan-spec">100 websites · 200 GB NVMe · ~100K visits/mo</span><span class="plan-price">from $3.99/mo</span></div>
+        <div class="plan-row plan-row--highlight"><span class="plan-name">Cloud Startup</span><span class="plan-spec">300 websites · 200 GB NVMe · ~200K visits/mo</span><span class="plan-price">from $9.99/mo</span></div>
+      </div>
       <ul class="card-features">
-        <li>Free domain name included</li>
-        <li>Free business email</li>
+        <li>Free domain + business email included</li>
         <li>Free site migration</li>
         <li>Weekly auto backups</li>
-        <li>99.9% uptime guarantee</li>
+        <li>Free SSL certificate</li>
+        <li>LiteSpeed server + 99.9% uptime</li>
+        <li>WordPress & WooCommerce optimized</li>
       </ul>
       <div class="card-footer">
         <div class="friend-discount">👥 You get <strong>&nbsp;20% off</strong></div>
-        <a href="https://www.hostinger.com/web-hosting#pricing" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
+        <a href="https://www.hostinger.com/pk/cart?product=hosting%3Ahostinger_business&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3d4-f384-72f6-8f5b-a4fbafc98d8d" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
       </div>
     </div>
 
@@ -545,20 +668,25 @@ footer a { color: var(--accent2); text-decoration: none; }
     <div class="product-card" data-cat="hosting" style="animation-delay:0.1s">
       <div class="card-top">
         <div class="card-icon">☁️</div>
-        <div class="card-commission">Earn up to $175/referral</div>
       </div>
       <div class="card-name">Cloud Hosting</div>
       <div class="card-tagline">More speed. More resources. Great for high-traffic sites needing power and control.</div>
+      <div class="plan-tiers">
+        <div class="plan-row"><span class="plan-name">Startup</span><span class="plan-spec">2 vCPU · 2 GB RAM · 200 GB NVMe</span><span class="plan-price">from $9.99/mo</span></div>
+        <div class="plan-row plan-row--highlight"><span class="plan-name">Professional<span class="popular-badge">Most Popular</span></span><span class="plan-spec">4 vCPU · 6 GB RAM · 250 GB NVMe</span><span class="plan-price">from $14.99/mo</span></div>
+        <div class="plan-row"><span class="plan-name">Enterprise</span><span class="plan-spec">6 vCPU · 12 GB RAM · 300 GB NVMe</span><span class="plan-price">from $24.99/mo</span></div>
+      </div>
       <ul class="card-features">
+        <li>Dedicated resources (vCPU + RAM)</li>
         <li>Dedicated IP address</li>
-        <li>Daily backups</li>
-        <li>High-performance NVMe storage</li>
-        <li>Auto-scaling resources</li>
+        <li>Daily backups included</li>
         <li>Free domain & SSL</li>
+        <li>Priority support 24/7</li>
+        <li>Up to 300 websites hosted</li>
       </ul>
       <div class="card-footer">
         <div class="friend-discount">👥 You get <strong>&nbsp;20% off</strong></div>
-        <a href="https://www.hostinger.com/cloud-hosting#pricing" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
+        <a href="https://www.hostinger.com/pk/cart?product=hosting%3Acloud_professional&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3d5-35f4-72c6-a4f8-45354ab72ffd" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
       </div>
     </div>
 
@@ -566,20 +694,25 @@ footer a { color: var(--accent2); text-decoration: none; }
     <div class="product-card" data-cat="hosting" style="animation-delay:0.15s">
       <div class="card-top">
         <div class="card-icon">🏢</div>
-        <div class="card-commission">Earn up to $130/referral</div>
       </div>
       <div class="card-name">Agency Hosting</div>
       <div class="card-tagline">Built for professionals and agencies. Isolated environments, easy client collaboration.</div>
+      <div class="plan-tiers">
+        <div class="plan-row"><span class="plan-name">Starter</span><span class="plan-spec">30 sites · 100 GB NVMe · 3 GB RAM</span><span class="plan-price">from $3.99/mo</span></div>
+        <div class="plan-row plan-row--highlight"><span class="plan-name">Professional<span class="popular-badge">Most Popular</span></span><span class="plan-spec">100 sites · 200 GB NVMe · 6 GB RAM</span><span class="plan-price">from $9.99/mo</span></div>
+        <div class="plan-row"><span class="plan-name">Business</span><span class="plan-spec">300 sites · 300 GB NVMe · 12 GB RAM</span><span class="plan-price">from $14.99/mo</span></div>
+      </div>
       <ul class="card-features">
-        <li>Per-site access sharing</li>
-        <li>Isolated environments</li>
-        <li>More power & resources</li>
-        <li>Priority support</li>
-        <li>White-label ready</li>
+        <li>Per-site access sharing for clients</li>
+        <li>Isolated site environments</li>
+        <li>White-label client management</li>
+        <li>Daily backups + free SSL</li>
+        <li>Free domain & migration included</li>
+        <li>Priority 24/7 support</li>
       </ul>
       <div class="card-footer">
         <div class="friend-discount">👥 You get <strong>&nbsp;20% off</strong></div>
-        <a href="https://www.hostinger.com/pro#pricing" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
+        <a href="https://www.hostinger.com/pk/cart?product=hosting%3Aagency_professional&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3d5-5c0b-7045-82ed-2804087fcd0f" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
       </div>
     </div>
 
@@ -587,20 +720,25 @@ footer a { color: var(--accent2); text-decoration: none; }
     <div class="product-card" data-cat="hosting" style="animation-delay:0.2s">
       <div class="card-top">
         <div class="card-icon">🖥️</div>
-        <div class="card-commission">Earn up to $100/referral</div>
       </div>
       <div class="card-name">VPS Hosting</div>
-      <div class="card-tagline">Powerful KVM-based server. Great for developers needing total root control.</div>
+      <div class="card-tagline">Powerful KVM-based VPS. For developers and high-traffic sites needing full root control.</div>
+      <div class="plan-tiers">
+        <div class="plan-row"><span class="plan-name">KVM 1</span><span class="plan-spec">1 vCPU · 4 GB RAM · 50 GB NVMe</span><span class="plan-price">from $4.99/mo</span></div>
+        <div class="plan-row plan-row--highlight"><span class="plan-name">KVM 2<span class="popular-badge">Most Popular</span></span><span class="plan-spec">2 vCPU · 8 GB RAM · 100 GB NVMe</span><span class="plan-price">from $7.99/mo</span></div>
+        <div class="plan-row"><span class="plan-name">KVM 4</span><span class="plan-spec">4 vCPU · 16 GB RAM · 200 GB NVMe</span><span class="plan-price">from $12.99/mo</span></div>
+      </div>
       <ul class="card-features">
-        <li>Full root access (KVM)</li>
+        <li>Full root access (KVM virtualization)</li>
+        <li>AI-assisted server management</li>
         <li>Free weekly backups</li>
-        <li>n8n templates included</li>
-        <li>Scalable resources</li>
-        <li>Multiple OS options</li>
+        <li>n8n automation templates included</li>
+        <li>Ubuntu, Debian, CentOS options</li>
+        <li>Dedicated IPv4 + IPv6</li>
       </ul>
       <div class="card-footer">
         <div class="friend-discount">👥 You get <strong>&nbsp;20% off</strong></div>
-        <a href="https://www.hostinger.com/vps-hosting#pricing" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
+        <a href="https://www.hostinger.com/pk/cart?product=vps%3Avps_kvm_2&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3d5-8df1-721c-a6ab-a1d87e0cb134" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
       </div>
     </div>
 
@@ -608,20 +746,24 @@ footer a { color: var(--accent2); text-decoration: none; }
     <div class="product-card" data-cat="builder" style="animation-delay:0.25s">
       <div class="card-top">
         <div class="card-icon">🎨</div>
-        <div class="card-commission">Earn up to $20/referral</div>
       </div>
       <div class="card-name">Website Builder</div>
-      <div class="card-tagline">Create stunning websites with AI. Perfect for portfolios, small businesses, and blogs.</div>
+      <div class="card-tagline">Drag-and-drop + AI builder. Perfect for portfolios, small businesses, and blogs.</div>
+      <div class="plan-tiers">
+        <div class="plan-row"><span class="plan-name">Premium</span><span class="plan-spec">1 website · 50 GB storage · AI builder</span><span class="plan-price">from $2.99/mo</span></div>
+        <div class="plan-row plan-row--highlight"><span class="plan-name">Business<span class="popular-badge">Most Popular</span></span><span class="plan-spec">100 websites · 100 GB storage · eCommerce</span><span class="plan-price">from $3.99/mo</span></div>
+      </div>
       <ul class="card-features">
-        <li>AI-powered builder</li>
-        <li>Free domain included</li>
-        <li>Free business email</li>
+        <li>AI content & layout generation</li>
+        <li>150+ professional templates</li>
+        <li>Free domain + business email</li>
+        <li>Built-in eCommerce (Business plan)</li>
+        <li>Free SSL + mobile responsive</li>
         <li>No coding required</li>
-        <li>Mobile responsive</li>
       </ul>
       <div class="card-footer">
         <div class="friend-discount">👥 You get <strong>&nbsp;20% off</strong></div>
-        <a href="https://www.hostinger.com/website-builder#pricing" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
+        <a href="https://www.hostinger.com/pk/cart?product=hosting%3Ahostinger_business&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3d6-bead-730f-96c1-a437573678fa&product_type=website-builder" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
       </div>
     </div>
 
@@ -629,20 +771,24 @@ footer a { color: var(--accent2); text-decoration: none; }
     <div class="product-card" data-cat="builder ai" style="animation-delay:0.3s">
       <div class="card-top">
         <div class="card-icon">🤖</div>
-        <div class="card-commission">Earn up to $155/referral</div>
       </div>
       <div class="card-name">Hostinger Horizons</div>
-      <div class="card-tagline">Build a site by chatting with AI. Just describe your idea and watch it build — no dragging needed.</div>
+      <div class="card-tagline">Build a full site or web app just by describing your idea. No drag-and-drop. No code.</div>
+      <div class="plan-tiers">
+        <div class="plan-row"><span class="plan-name">Starter</span><span class="plan-spec">1 project · AI chat builder · basic apps</span><span class="plan-price">from $9.99/mo</span></div>
+        <div class="plan-row plan-row--highlight"><span class="plan-name">Pro<span class="popular-badge">Most Popular</span></span><span class="plan-spec">Unlimited projects · online store · custom tools</span><span class="plan-price">from $19.99/mo</span></div>
+      </div>
       <ul class="card-features">
-        <li>AI chat-to-site builder</li>
-        <li>Online store support</li>
-        <li>Custom tools & widgets</li>
-        <li>Zero coding required</li>
-        <li>From idea to live in minutes</li>
+        <li>Chat with AI to build any site or web app</li>
+        <li>Online store & booking systems</li>
+        <li>Custom widgets & interactive tools</li>
+        <li>Free domain + SSL included</li>
+        <li>No templates, no drag-and-drop needed</li>
+        <li>Goes live in minutes</li>
       </ul>
       <div class="card-footer">
         <div class="friend-discount">👥 You get <strong>&nbsp;20% off</strong></div>
-        <a href="https://www.hostinger.com/horizons#pricing" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
+        <a href="https://www.hostinger.com/pk/cart?product=horizons%3Astarterv2&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3d7-42e1-73be-9889-fce47157558b" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
       </div>
     </div>
 
@@ -650,20 +796,24 @@ footer a { color: var(--accent2); text-decoration: none; }
     <div class="product-card" data-cat="email" style="animation-delay:0.35s">
       <div class="card-top">
         <div class="card-icon">📧</div>
-        <div class="card-commission">Earn up to $10/referral</div>
       </div>
       <div class="card-name">Business Email</div>
-      <div class="card-tagline">Branded email that builds trust. Secure, ad-free inboxes with full spam protection.</div>
+      <div class="card-tagline">Branded domain email that builds trust. Ad-free, secure, spam-protected inboxes.</div>
+      <div class="plan-tiers">
+        <div class="plan-row"><span class="plan-name">Business Starter</span><span class="plan-spec">1 mailbox · 10 GB storage</span><span class="plan-price">from $0.99/mo</span></div>
+        <div class="plan-row plan-row--highlight"><span class="plan-name">Business Premium<span class="popular-badge">Most Popular</span></span><span class="plan-spec">1 mailbox · 50 GB storage · calendar</span><span class="plan-price">from $1.99/mo</span></div>
+      </div>
       <ul class="card-features">
-        <li>Domain-based mailboxes</li>
-        <li>Ad-free secure inbox</li>
+        <li>Domain-based mailboxes (you@yourdomain.com)</li>
+        <li>Ad-free, secure inbox</li>
         <li>Spam & phishing protection</li>
+        <li>Shared calendars & contacts</li>
+        <li>IMAP/POP3/SMTP support</li>
         <li>Easy website integration</li>
-        <li>Professional brand image</li>
       </ul>
       <div class="card-footer">
         <div class="friend-discount">👥 You get <strong>&nbsp;20% off</strong></div>
-        <a href="https://www.hostinger.com/business-email/1#pricing" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
+        <a href="https://www.hostinger.com/pk/cart?product=hostinger_mail%3Apremium&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3d7-644e-7177-b82a-0b4add8a7edb" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
       </div>
     </div>
 
@@ -671,20 +821,24 @@ footer a { color: var(--accent2); text-decoration: none; }
     <div class="product-card" data-cat="email" style="animation-delay:0.4s">
       <div class="card-top">
         <div class="card-icon">📣</div>
-        <div class="card-commission">Earn up to $20/referral</div>
       </div>
       <div class="card-name">Reach Email Marketing</div>
-      <div class="card-tagline">AI-powered email campaigns in minutes. Grow your audience, engagement, and sales.</div>
+      <div class="card-tagline">AI-powered email campaigns in minutes. Grow your audience, engagement, and revenue.</div>
+      <div class="plan-tiers">
+        <div class="plan-row"><span class="plan-name">Starter</span><span class="plan-spec">500 contacts · 6,000 emails/mo</span><span class="plan-price">from $2.99/mo</span></div>
+        <div class="plan-row plan-row--highlight"><span class="plan-name">Business<span class="popular-badge">Most Popular</span></span><span class="plan-spec">5,000 contacts · 60,000 emails/mo</span><span class="plan-price">from $9.99/mo</span></div>
+      </div>
       <ul class="card-features">
-        <li>AI campaign builder</li>
-        <li>Professional templates</li>
-        <li>Audience segmentation</li>
-        <li>Analytics & tracking</li>
-        <li>Automation support</li>
+        <li>AI email content & subject line writer</li>
+        <li>Drag-and-drop campaign editor</li>
+        <li>Audience segmentation & tagging</li>
+        <li>Open rate & click analytics</li>
+        <li>Automation workflows</li>
+        <li>Unsubscribe management built-in</li>
       </ul>
       <div class="card-footer">
         <div class="friend-discount">👥 You get <strong>&nbsp;20% off</strong></div>
-        <a href="https://www.hostinger.com/reach#pricing" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
+        <a href="https://www.hostinger.com/pk/cart?product=reach%3A1000&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3d7-7f23-7318-a19a-148e17db9fad" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
       </div>
     </div>
 
@@ -692,20 +846,24 @@ footer a { color: var(--accent2); text-decoration: none; }
     <div class="product-card" data-cat="ai" style="animation-delay:0.45s">
       <div class="card-top">
         <div class="card-icon">⚡</div>
-        <div class="card-commission">Earn up to $25/referral</div>
       </div>
       <div class="card-name">1-click OpenClaw</div>
-      <div class="card-tagline">Deploy your own AI agent in 60 seconds. Handles daily tasks 24/7 — even while you sleep.</div>
+      <div class="card-tagline">Deploy your personal AI agent in 60 seconds. Automates tasks 24/7 while you sleep.</div>
+      <div class="plan-tiers">
+        <div class="plan-row"><span class="plan-name">Starter</span><span class="plan-spec">1 vCPU · 2 GB RAM · 40 GB NVMe</span><span class="plan-price">from $6.99/mo</span></div>
+        <div class="plan-row plan-row--highlight"><span class="plan-name">Pro<span class="popular-badge">Most Popular</span></span><span class="plan-spec">2 vCPU · 4 GB RAM · 80 GB NVMe</span><span class="plan-price">from $11.99/mo</span></div>
+      </div>
       <ul class="card-features">
-        <li>Launch AI agent instantly</li>
-        <li>Handles repetitive tasks</li>
-        <li>Runs 24/7 automatically</li>
-        <li>No technical setup needed</li>
-        <li>Personal AI assistant</li>
+        <li>1-click AI agent deployment</li>
+        <li>Handles emails, scheduling & research</li>
+        <li>Runs 24/7 autonomously</li>
+        <li>Custom workflows & integrations</li>
+        <li>Built on secure KVM VPS</li>
+        <li>No technical setup required</li>
       </ul>
       <div class="card-footer">
         <div class="friend-discount">👥 You get <strong>&nbsp;20% off</strong></div>
-        <a href="https://www.hostinger.com/pk/cart?product=dockerhosting%3Astarter&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3c4-3b7d-701c-be81-9c4615bb04c5&vps_application_id=245" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
+        <a href="https://www.hostinger.com/pk/cart?product=dockerhosting%3Astarter&period=12&referral_type=cart_link&REFERRALCODE=20FURQAN&referral_id=019dd3d7-9922-707d-9ced-9d88e3a006b2&vps_application_id=245" class="cta-btn" target="_blank" rel="nofollow">Get Deal</a>
       </div>
     </div>
 
@@ -815,7 +973,7 @@ footer a { color: var(--accent2); text-decoration: none; }
 <section class="bottom-cta">
   <h2>Ready to Save 20% on Hosting?</h2>
   <p>Join 120,000+ people who've already used this referral link to cut their hosting costs.</p>
-  <a href="https://www.hostinger.com/web-hosting#pricing" class="cta-primary" target="_blank" rel="nofollow">
+  <a href="https://www.hostinger.com/referral?REFERRALCODE=20FURQAN" class="cta-primary" target="_blank" rel="nofollow">
     🚀 Browse All Plans — 20% Off
   </a>
 </section>
